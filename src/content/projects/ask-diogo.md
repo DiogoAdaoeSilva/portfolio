@@ -27,7 +27,7 @@ techStack:
     icon: "fact_check"
 keyLearnings:
   - title: "Full context beats retrieval for a small corpus"
-    body: "Swapping per-turn keyword retrieval for my whole career material (~10k tokens) in the prompt took evals from 20/27 to 27/27. Follow-ups like \"What was the outcome?\" stopped being refused, for about +20 ms of time to first token thanks to prompt caching."
+    body: "In an early text test with Gemma, the new setup with my full career material in the prompt passed 27 of 27 checks, up from 20 of 27. It could answer follow-ups like \"What was the outcome?\""
   - title: "Latency is the product in voice"
     body: "Every turn logs transcription delay, end-of-turn and model timings. Preemptive generation lets the LLM start while the turn detector is still deciding, so answers feel conversational instead of walkie-talkie."
   - title: "Guardrails that don't kill the conversation"
@@ -42,7 +42,7 @@ order: 0
 ---
 <a href="https://askdiogo.com" target="_blank" rel="noopener noreferrer">Ask Diogo</a> is a speech-only voice agent you can call from the browser to talk about Product Management with an AI version of me. It knows my career, the products I've worked on and what I care about, and answers the way I would, in short spoken replies.
 
-Under the hood it's a chained real-time pipeline: speech-to-text, an LLM grounded in my approved career material, and text-to-speech, orchestrated by LiveKit. The agent runs as a container on a small VPS and connects out to LiveKit Cloud, while a Next.js app on Vercel handles the call page, email sign-in and call limits (free calls last 2:30, signed-in visitors get longer).
+Under the hood it's a chained real-time pipeline: speech-to-text, an LLM grounded in my approved career material, and text-to-speech, orchestrated by LiveKit. The agent runs as a container on a small VPS and connects out to LiveKit Cloud, while a Next.js app on Vercel handles the call page, email sign-in and call limits. Calls are free. I ask visitors to sign in with email only for longer calls to help prevent abuse, since every call uses tokens that I pay for.
 
 Tools: **Claude Code**, **LiveKit**, **Vercel**
 
