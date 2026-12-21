@@ -34,7 +34,7 @@ keyLearnings:
     body: "A small deterministic guard handles prompt injection and private data. Everything else, including small talk, is left to the model, which is grounded in approved material and always discloses it is an AI."
   - title: "Evals as the approval step"
     body: "Career material lives in Markdown, compiled into one corpus. The git diff is the review, and LLM-judged scenarios check it never invents numbers, corrects false premises and doesn't present general PM advice as lived experience."
-quote: "The future is agents acting on our behalf across many areas of life."
+quote: ""
 liveUrl: "https://askdiogo.com"
 tags: ["AI", "Voice"]
 featured: true
@@ -44,12 +44,9 @@ order: 0
 
 Under the hood it's a chained real-time pipeline: speech-to-text, an LLM grounded in my approved career material, and text-to-speech, orchestrated by LiveKit. The agent runs as a container on a small VPS and connects out to LiveKit Cloud, while a Next.js app on Vercel handles the call page, email sign-in and call limits (free calls last 2:30, signed-in visitors get longer).
 
-I treated it like a product, not a demo: behavioral evals judged by an LLM (hallucinations, false premises, follow-ups, prompt injection, AI disclosure), latency measured on every turn, and a deploy script that refuses to ship if the knowledge base is out of date.
-
 Tools: **Claude Code**, **LiveKit**, **Vercel**
+
 
 <!-- why -->
 
-I have been interviewing for Product Management positions, and AI is now a regular part of the process on both sides, candidate and recruiter: automated CV screening, interview transcript analysis, adapting a CV to each role description, even interviews with an AI recruiter.
-
-So I decided to build a voice agent that knows about my experience and interests, and can talk like me. If recruiters are going to use agents, candidates can too.
+I wanted to experiment with Voice Agents and put my experience into markdown files so an agent could talk about it with me and others. It was a good way to understand the main concepts behind voice agents.
